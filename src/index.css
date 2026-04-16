@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Silkscreen", cursive;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-neon-cyan: #00ffff;
+  --color-neon-magenta: #ff00ff;
+  --color-neon-yellow: #ffff00;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white font-mono overflow-hidden;
+    background-image: 
+      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+      linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: auto;
+  }
+
+  /* Scanline effect */
+  body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    z-index: 100;
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+  }
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(-5deg); }
+  40% { transform: skew(5deg); }
+  60% { transform: skew(-2deg); }
+  80% { transform: skew(2deg); }
+  100% { transform: skew(0deg); }
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(44px, 9999px, 56px, 0); }
+  5% { clip: rect(12px, 9999px, 88px, 0); }
+  10% { clip: rect(67px, 9999px, 23px, 0); }
+  15% { clip: rect(91px, 9999px, 45px, 0); }
+  20% { clip: rect(3px, 9999px, 78px, 0); }
+  25% { clip: rect(56px, 9999px, 12px, 0); }
+  30% { clip: rect(34px, 9999px, 99px, 0); }
+  35% { clip: rect(12px, 9999px, 45px, 0); }
+  40% { clip: rect(78px, 9999px, 23px, 0); }
+  45% { clip: rect(56px, 9999px, 89px, 0); }
+  50% { clip: rect(12px, 9999px, 34px, 0); }
+  55% { clip: rect(90px, 9999px, 12px, 0); }
+  60% { clip: rect(45px, 9999px, 78px, 0); }
+  65% { clip: rect(23px, 9999px, 56px, 0); }
+  70% { clip: rect(89px, 9999px, 12px, 0); }
+  75% { clip: rect(34px, 9999px, 90px, 0); }
+  80% { clip: rect(12px, 9999px, 45px, 0); }
+  85% { clip: rect(78px, 9999px, 23px, 0); }
+  90% { clip: rect(56px, 9999px, 89px, 0); }
+  95% { clip: rect(12px, 9999px, 34px, 0); }
+  100% { clip: rect(90px, 9999px, 12px, 0); }
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 var(--color-neon-magenta);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 var(--color-neon-cyan);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.neon-border {
+  border: 1px solid var(--color-neon-cyan);
+  box-shadow: 0 0 10px var(--color-neon-cyan), inset 0 0 5px var(--color-neon-cyan);
+}
+
+.neon-border-magenta {
+  border: 1px solid var(--color-neon-magenta);
+  box-shadow: 0 0 10px var(--color-neon-magenta), inset 0 0 5px var(--color-neon-magenta);
+}
+
+.pixel-grid {
+  background-size: 20px 20px;
+  background-image: linear-gradient(to right, rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+}
